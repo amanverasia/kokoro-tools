@@ -22,8 +22,9 @@ dependencies = [
     "loguru",
     "misaki[en]>=0.9.4",
     "numpy",
+    "openai-whisper>=20250625",
     "torch",
-    "transformers"
+    "transformers",
 ]
 
 [project.scripts]
@@ -32,6 +33,11 @@ kokoro = "kokoro.__main__:main"
 [tool.hatch.build.targets.wheel]
 only-include = ["kokoro"]
 only-packages = true
+
+[dependency-groups]
+dev = [
+    "gradio>=6.5.1",
+]
 
 [project.urls]
 Homepage = "https://github.com/hexgrad/kokoro"
